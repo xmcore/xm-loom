@@ -1,0 +1,12 @@
+[package]
+name = "xm-loom-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "天梭（Loom）纯 Rust 零外部胶水浏览器 WASM 真机编织与 AI 干跑内核"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+qore-compiler = { git = "https://github.com/xmcore/xm-qore.git", branch = "main" }
+xm-css-core = { git = "https://github.com/xmcore/xm-css.git", branch = "main" }

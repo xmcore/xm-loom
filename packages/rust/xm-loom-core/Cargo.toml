@@ -1,0 +1,32 @@
+[package]
+name = "xm-loom-core"
+version = "0.1.0"
+edition = "2021"
+description = "天梭（Loom）纯 Rust AI 原生前端构建、混淆与验证核心引擎"
+
+[dependencies]
+anyhow = "=1.0.105"
+arcstr = "=1.2.0"
+axum = { workspace = true, features = ["ws"] }
+blake3 = "=1.8.9"
+bytes = "=1.12.2"
+dashmap = "=6.2.1"
+futures-util = "=0.3.34"
+mime_guess = "=2.0.5"
+notify = "=7.0.0"
+qore-compiler = { git = "https://github.com/xmcore/xm-qore.git", branch = "main" }
+rayon = "=1.12.0"
+regex = { workspace = true }
+reqwest = { workspace = true, features = ["stream"] }
+rolldown = "=1.6.0"
+rolldown_common = "=1.6.0"
+rolldown_plugin = "=1.6.0"
+rolldown_utils = "=1.6.0"
+rustc-hash = "=2.1.5"
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tokio-tungstenite = { version = "=0.26.2", features = ["rustls-tls-webpki-roots"] }
+walkdir = "=2.5.1"
+xm-css-core = { git = "https://github.com/xmcore/xm-css.git", branch = "main" }
+zstd = "=0.13.6"

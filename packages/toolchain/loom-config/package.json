@@ -1,0 +1,46 @@
+{
+  "name": "@xmcore/loom-config",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "天梭（Loom）声明式配置工厂，向上兼容 createXmViteConfig 契约，支持零改码平滑切流",
+  "license": "MIT",
+  "homepage": "https://xmcore.top/xm-loom/",
+  "keywords": [
+    "loom",
+    "loom-config",
+    "vite-compat",
+    "qore",
+    "xmcore"
+  ],
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"import('node:fs').then(fs=>{fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('src','dist',{recursive:true});})\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xmcore/xm-loom.git",
+    "directory": "packages/toolchain/loom-config"
+  },
+  "bugs": {
+    "url": "https://github.com/xmcore/xm-loom/issues"
+  },
+  "author": {
+    "name": "xmcore",
+    "url": "https://xmcore.top"
+  }
+}

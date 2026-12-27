@@ -1,0 +1,16 @@
+[package]
+name = "xm-loom-cli"
+version = "0.1.0"
+edition = "2021"
+description = "天梭（Loom）纯 Rust 原生 CLI 与 AI MCP 入口"
+
+[[bin]]
+name = "xm-loom"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "=1.0.105"
+reqwest = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+xm-loom-core = { path = "../xm-loom-core" }

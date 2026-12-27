@@ -1,0 +1,66 @@
+{
+  "name": "@xmcore/loom",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "天梭（Loom）纯 Rust AI 原生前端构建、开发、混淆与验证引擎 CLI（零 Node 构建外壳 · 全仓共享 Daemon · 全局 BLAKE3 CAS · 原生 MCP）",
+  "license": "MIT",
+  "homepage": "https://xmcore.top/xm-loom/",
+  "keywords": [
+    "loom",
+    "rust-bundler",
+    "ai-native",
+    "mcp",
+    "hmr",
+    "qore",
+    "vite-alternative",
+    "xmcore"
+  ],
+  "bin": {
+    "loom": "./bin/loom.mjs"
+  },
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    },
+    "./test": {
+      "types": "./src/test.d.ts",
+      "import": "./src/test-runtime.mjs",
+      "default": "./src/test-runtime.mjs"
+    },
+    "./client": {
+      "types": "./src/client.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/**/*",
+    "dist/**/*",
+    "!dist/**/*.map",
+    "docs/logo.svg",
+    "README.md",
+    "LICENSE",
+    "CHEATSHEET.md",
+    "DIAGNOSTICS.md",
+    "SKILL.md",
+    "llms.txt"
+  ],
+  "scripts": {
+    "build": "node -e \"import('node:fs').then(fs=>{fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('src','dist',{recursive:true});})\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xmcore/xm-loom.git",
+    "directory": "packages/toolchain/loom"
+  },
+  "bugs": {
+    "url": "https://github.com/xmcore/xm-loom/issues"
+  },
+  "author": {
+    "name": "xmcore",
+    "url": "https://xmcore.top"
+  }
+}

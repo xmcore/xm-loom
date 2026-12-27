@@ -1,0 +1,22 @@
+# @xmcore/loom (天梭)
+> Pure-Rust AI-Native frontend build, Bundled-Dev, single workspace daemon, global BLAKE3 CAS, obfuscation, and Overlay VFS verification engine.
+
+## Packages
+- @xmcore/loom: CLI wrapper, programmatic Node API, AI skills sync (`npx @xmcore/loom sync-skills`).
+- @xmcore/loom-config: Declarative config factory (`defineLoomConfig`, `createXmLoomConfig`) compatible with `vite`.
+- @xmcore/loom-wasm: 303 KB zero-glue Rust WASM kernel (`compileAndProtect`, `checkSource`) for browser & Node.js sandboxes.
+- @xmcore/loom-win32-x64 / darwin-arm64 / darwin-x64 / linux-x64-gnu: Prebuilt native Rust binaries via `optionalDependencies`.
+
+## Commands
+- `loom build <dir> [--base /] [--no-obfuscate] [--tauri] [--json]`
+- `loom dev <dir> [--port <P>] [--standalone] [--kill-port] [--tauri]`
+- `loom daemon [start|status|stop] [--port 43900] [--json]`
+- `loom cas [stats|prune] [--max-mb 2048] [--stale-days 30] [--json]`
+- `loom check <target> [--patch-json <file|->] [--strict] [--json]`
+- `loom impact <query> [--root <repo>] [--json]`
+- `loom mcp [--root <repo>]`
+
+## MCP Tools (stdio JSON-RPC 2.0)
+- `loom_check_patch`: Dry-run virtual patches in Overlay VFS without touching disk.
+- `loom_query_impact`: Scan cross-monorepo symbol/package consumers and affected products.
+- `loom_build_product`: Execute pure-Rust production bundle with optional security obfuscation.
